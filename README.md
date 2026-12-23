@@ -1,6 +1,6 @@
-# Mocap Anywhere: Towards Pairwise-Distance based Motion Capture in the Wild (for the Wild)
+# Towards Mocap Anywhere: Pairwise-Distance based Motion Capture in the Wild (for the Wild)
 
-Official repository for the paper **Mocap Anywhere: Towards Pairwise-Distance based Motion Capture in the Wild (for the Wild)**
+Official repository for the paper **Towards Mocap Anywhere: Pairwise-Distance based Motion Capture in the Wild (for the Wild)**
 by Ofir Abramovich, Ariel Shamir and Andreas Aristidou.
 
 [Paper (arXiv:2601.19519)](https://arxiv.org/abs/2601.19519)
@@ -23,7 +23,7 @@ The page lives in [docs/](docs/). To preview it locally, run `python3 -m http.se
 
 ```bibtex
 @article{abramovich2026mocap,
-  title={Mocap Anywhere: Towards Pairwise-Distance based Motion Capture in the Wild (for the Wild)},
+  title={Towards Mocap Anywhere: Pairwise-Distance based Motion Capture in the Wild (for the Wild)},
   author={Abramovich, Ofir and Shamir, Ariel and Aristidou, Andreas},
   journal={arXiv preprint arXiv:2601.19519},
   year={2026}
