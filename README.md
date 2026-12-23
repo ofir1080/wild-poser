@@ -10,14 +10,14 @@ We reconstruct full-body 3D motion from sparse pairwise-distance (UWB) measureme
 ## Repository structure
 
 ```
-webpage/    project page (index.html + assets)
+docs/    project page (index.html + assets)
 ```
 
 Code is coming soon.
 
 ## Project page
 
-The page lives in [webpage/](webpage/). To preview it locally, run `python3 -m http.server` inside `webpage/` and open http://localhost:8000.
+The page lives in [docs/](docs/). To preview it locally, run `python3 -m http.server` inside `docs/` and open http://localhost:8000.
 
 ## Citation
 
@@ -32,4 +32,4 @@ The page lives in [webpage/](webpage/). To preview it locally, run `python3 -m h
 
 ## Credits & license
 
-The project page is built on the [Clarity template](https://shikun.io/projects/clarity) by Shikun Liu, licensed under CC BY-SA 4.0 (see [webpage/LICENSE](webpage/LICENSE)). Icons: [Font Awesome Free](webpage/assets/vendor/fontawesome/LICENSE.txt).
+The project page is built on the [Clarity template](https://shikun.io/projects/clarity) by Shikun Liu, licensed under CC BY-SA 4.0 (see [docs/LICENSE](docs/LICENSE)). Icons: [Font Awesome Free](docs/assets/vendor/fontawesome/LICENSE.txt).
