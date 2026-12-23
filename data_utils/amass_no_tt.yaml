@@ -1,0 +1,18 @@
+
+data:
+  hh_norm: true
+  dataset_name: amass_no_tt_dataset
+
+  amass_no_tt_dataset:
+    refs: [[0., 0., 0.],[3.,0.,0.], [0.,3.,0.]]
+    num_joints: 24
+    seq_length: 16
+    stride: 16
+    freq: default
+    transforms: {
+      # 'random_rotation': {},
+    }
+    include_orientations: false
+    include_gmv: true
+    align_xy_surface: true
+

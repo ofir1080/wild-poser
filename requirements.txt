@@ -1,0 +1,23 @@
+# Tested with Python 3.12.5 and CUDA 12.1 (versions below are the ones the code was verified against).
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.2.2
+torchvision==0.17.2
+numpy<2            # torch 2.2.x is built against numpy 1.x
+transformers==4.44.0
+accelerate>=0.33.0 # required by transformers.Trainer
+datasets==2.21.0
+pyarrow
+safetensors
+upc-pymotion==0.1.10   # imported as `pymotion`
+scipy
+easydict
+natsort
+PyYAML
+tqdm
+wandb
+timm
+plotly
+prettytable
+# AMASS preprocessing (data_utils/extract_preprocess_amass.py)
+smplx
+chumpy

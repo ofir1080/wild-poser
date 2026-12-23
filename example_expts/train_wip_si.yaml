@@ -1,0 +1,108 @@
+expt_name: test_exp
+
+trainer:
+  learning_rate: .0001
+  # optim: adamw_torch
+  lr_scheduler_type: cosine
+  weight_decay: .001
+  warmup_steps: 500
+  fp16: false
+  bf16: false
+  save_steps: 1000
+  logging_strategy: "steps"
+  save_strategy: "steps"
+  logging_steps: 100
+  resume_from_checkpoint: false
+  save_total_limit: 1
+  load_best_model_at_end: true
+  dataloader_num_workers: 8
+  seed: 42
+
+
+  do_train: true
+  max_steps: 100000
+  per_device_train_batch_size: 768
+  # gradient_accumulation_steps: 2
+
+  do_eval: true
+  eval_strategy: "steps"
+  eval_steps: 1000
+  per_device_eval_batch_size: 1024
+  disable_tqdm: true
+  ddp_find_unused_parameters: false
+
+  load_best_model_at_end: True
+  # output_dir: "./results"
+  report_to: wandb
+
+  do_predict: false
+
+model:
+  model_name: wip
+
+  wip:
+    gated_ca: true
+    encoder:
+      mask_type: diag # / causal
+      freeze: false
+      add_noise: false
+
+      model_name: projector
+      projector:
+        dim_feat: 32 # (including refs)
+        num_joints: 6
+
+
+    HF_model_name: google-t5/t5-base
+    num_joints: 24
+    embed_dim: 256
+    
+  loss:
+    type: mse_pwd_geo
+    kwargs:
+      lambdas: { 'pwd': 1., 'geo': 1. }
+      # rigidity_term: 1.
+      rigidity_term_v2: 1.
+      dom_term: 0.
+      dataset: amass
+      geo_mask: [-3, -2, -1] # for full body: [0, 6, -2, -1], negative for refs
+      gravity_term: .05
+      acc_term: 0.0
+    consistency: .5
+
+data:
+  hh_norm: true
+  dataset_name: amass_no_tt_dataset
+
+  amass_no_tt_dataset:
+    refs: [[0., 0., 0.],[3.,0.,0.], [0.,3.,0.]]
+    num_joints: 24
+    seq_length: 16
+    stride: 16
+    freq: default
+    transforms: {
+      # 'random_rotation': {},
+    }
+    include_orientations: false
+    include_gmv: true
+    align_xy_surface: true
+
+  # nymeria_dataset:
+  #   num_joints: 23
+  #   seq_length: 16
+  #   stride: 16
+  #   freq: default
+  #   transforms: {
+  #     'random_rotation': {},
+  #   }
+  #   include_orientations: false
+
+  # bvh_dataset:
+  #   task: mmm_from_dm # dm_recon # mmm # (masked motion modeling)
+  #   source: tt
+  #   root_idx: 0 # -> for calculating root dual quaternion
+  #   num_joints: 6
+  #   seq_length: 32
+  #   stride: 16
+  #   freq: default
+  #   transforms: {}
