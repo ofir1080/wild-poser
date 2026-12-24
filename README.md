@@ -135,10 +135,6 @@ Stage II (fine-tuning with inter-attention on top of a Stage I checkpoint) uses 
 Visualizations were produced with [Blender's Python API](https://docs.blender.org/api/current/info_quickstart.html). Please contact us for more info.
 ![wip_vis.gif](assets/wip_vis.gif)
 
-## Project page
-
-The page lives in [docs/](docs/). To preview it locally, run `python3 -m http.server` inside `docs/` and open http://localhost:8000.
-
 ## Citation
 
 ```bibtex
